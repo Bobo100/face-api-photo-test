@@ -1,5 +1,3 @@
-/* multipleImageComponent.module.scss */
-
 .inputFile {
     display: none;
 }
@@ -16,7 +14,6 @@
     cursor: pointer;
 }
 
-// 有五張 我要讓他排成一排 大小一樣
 .sampleImageContainer {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -25,7 +22,7 @@
     .sampleImage {
         width: 100%;
         height: auto;
-        aspect-ratio: 4 / 3; /* 寬高比 */
+        aspect-ratio: 4 / 3;
         object-fit: cover;
     }
 }
@@ -50,7 +47,6 @@
     img {
         width: 100%;
         height: auto;
-        // aspect-ratio: 4 / 3; /* 寬高比 */
         object-fit: cover;
     }
 }

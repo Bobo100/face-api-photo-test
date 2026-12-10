@@ -130,7 +130,6 @@ const imageCropUtils = {
       },
       scale
     );
-    // 下載blob
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "crop.jpg";
@@ -139,10 +138,6 @@ const imageCropUtils = {
     return {
       scale,
       cropRect: {
-        // cropLeft: smartCropBbox.cropLeft * scale,
-        // cropRight: smartCropBbox.cropRight * scale,
-        // cropTop: smartCropBbox.cropTop * scale,
-        // cropBottom: smartCropBbox.cropBottom * scale,
         cropLeft: cropWBegin * scale,
         cropRight: (cropWBegin + targetEdgeW) * scale,
         cropTop: cropHBegin * scale,

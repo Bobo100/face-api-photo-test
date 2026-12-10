@@ -51,7 +51,7 @@ const HumanComponent2 = () => {
                     ref={canvasRef} id="canvas"
                 />
             </div>
-            <RunHuman inputId="image" outputId="canvas" /> {/* loads and start human using specified input video element and output canvas element */}
+            <RunHuman inputId="image" outputId="canvas" />
         </div>
     )
 }
