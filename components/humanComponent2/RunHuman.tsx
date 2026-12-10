@@ -32,7 +32,7 @@ class RunHuman extends Component<Props, State> {
   canvas: HTMLCanvasElement | undefined = undefined;
   timestamp: number = 0;
 
-  constructor(props: Props) { // human is loaded as dynamic import in component constructor and then sets ready state
+  constructor(props: Props) {
     super(props)
     if (typeof document === 'undefined') return;
     this.image = document.getElementById(this.props.inputId) as (HTMLImageElement | undefined) || document.createElement('img');
@@ -42,11 +42,11 @@ class RunHuman extends Component<Props, State> {
       console.log('human version:', this.human.version, '| tfjs version:', this.human.tf.version['tfjs-core']);
       console.log('platform:', this.human.env.platform, '| agent:', this.human.env.agent);
       console.log('loading models...')
-      this.human.load().then(() => { // preload all models
+      this.human.load().then(() => {
         console.log('backend', this.human!.tf.getBackend(), '| available：', this.human!.env.backends);
         console.log('loaded models:' + Object.values(this.human!.models).filter((model) => model !== null).length);
         console.log('initializing...')
-        this.human!.warmup().then(() => { // warmup function to initialize backend for future faster detection
+        this.human!.warmup().then(() => {
           this.setState({ ready: true });
           console.log('ready...')
         });
@@ -54,7 +54,7 @@ class RunHuman extends Component<Props, State> {
     });
   }
 
-  override async componentDidMount() { // add event handlers for resize and click
+  override async componentDidMount() {
     if (this.image) this.image.onresize = () => {
       this.canvas!.width = this.image!.width;
       this.canvas!.height = this.image!.height;
@@ -62,12 +62,12 @@ class RunHuman extends Component<Props, State> {
   }
 
   override render(this: RunHuman) {
-    if (this && this.state && this.state.ready) this.detect(); // start detection loop once component is created and human state is ready trigger detection and draw loops
+    if (this && this.state && this.state.ready) this.detect();
     if (!this || !this.image || !this.canvas || !this.human || !this.human.result) return null;
     return null;
   }
 
-  async detect(this: RunHuman) { // main detection loop
+  async detect(this: RunHuman) {
     if (!this || !this.human || !this.image || !this.canvas) return;
     const detect = await this.human.detect(this.image);
     if (detect) {

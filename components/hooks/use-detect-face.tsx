@@ -83,9 +83,7 @@ export default function useDetectFace() {
       return { message, boxPoints: null, eyePoints: null, orientation };
     }
 
-    // face的長度不能大於1 就代表多張臉
     if (face.length > 1) {
-      //   message.push(t('avatar.face.detect.error.face.multilple'));
       message.push('請勿多人同時拍攝')
       return { message, boxPoints: null, eyePoints: null, orientation };
     }
@@ -134,8 +132,6 @@ export default function useDetectFace() {
       },
     };
 
-    // faceData.annotations.leftEyeUpper0
-    // faceData.annotations.leftEyeLower0
     const leftEyeUpper = faceData.annotations.leftEyeUpper0.map((item) => {
       return { x: item[0], y: item[1] };
     });
@@ -156,11 +152,9 @@ export default function useDetectFace() {
 
     const faceArea =
       (faceData.box[2] * faceData.box[3])
-    // For v1.5: show same error message for sizing
     console.log("faceArea", faceArea);
     if (faceArea < 128) {
       message.push(
-        // t("avatar.face.detect.error.face.area")
         '臉部太小'
       );
     }
@@ -191,14 +185,12 @@ export default function useDetectFace() {
     const detections = await human.detect(image);
     const { face } = detections;
     if (face.length === 0 || face.length > 1) {
-      //TODO: multi face error message
       message.push('avatar.face.detect.error.face.multilple');
       return { message, scale: null, imageBlob: null };
     }
 
     const faceData = face[0];
 
-    // cropBox
     const faceMesh = faceData.mesh.map((item) => {
       return [item[0], item[1]];
     });
@@ -223,12 +215,10 @@ export default function useDetectFace() {
     const angle = faceData.rotation;
     const yawDegree = Math.abs(radianToDegree(angle?.angle.yaw as number));
     if (yawDegree > 60) {
-      // TODO: update the error message
       message.push(('avatar.face.detect.error.face.yaw'));
       return { message, scale: null, imageBlob: null };
     }
 
-    // TODO: if crop image should change scale and imageBlob value
     return { message, scale: scale, imageBlob: blob };
   };
 

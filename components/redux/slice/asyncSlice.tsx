@@ -1,4 +1,3 @@
-// component/redux/slice/asyncSlice.tsx
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit"
 import { asyncInitialState } from "../state/stateType"
 import { RootState } from "../store/store"
@@ -16,7 +15,6 @@ export const asyncSlice = createSlice({
     name: 'asyncData',
     initialState: asyncInitialState,
     reducers: {
-        // 當然也可以不要有，如果你只是想要fetch資料到store中的話
         setDataTitle: (state, action: PayloadAction<string>) => {
             state.title = action.payload
         },

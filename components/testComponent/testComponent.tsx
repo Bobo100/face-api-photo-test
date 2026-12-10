@@ -9,7 +9,7 @@ function testComponent() {
     const inputRef = useRef<HTMLInputElement>(null);
     const [messages, setMessages] = useState<string[]>([]);
     const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement> | FileList) => {
-        const files = 'length' in e ? e : e.target.files; // 處理不同參數型別
+        const files = 'length' in e ? e : e.target.files;
         if (!files) return;
         const newPhotos: string[] = [];
 

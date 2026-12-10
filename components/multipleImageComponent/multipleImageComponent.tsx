@@ -7,10 +7,8 @@ function MultipleImageComponent() {
     const [photos, setPhotos] = useState<string[]>([]);
     const [faceAreas, setFaceAreas] = useState<number[]>([]);
     const [messages, setMessages] = useState<string[]>([]);
-    // 處理各張圖片的時間，單位為秒，用於顯示在畫面上
     const [processingTimes, setProcessingTimes] = useState<number[]>([]);
     const [loadingTime, setLoadingTime] = useState<number>(0);
-    // const canvasRefs = useRef<HTMLCanvasElement[]>([]);
     const inputRef = useRef<HTMLInputElement>(null);
     useEffect(() => {
         const loadModels = async () => {
@@ -18,8 +16,6 @@ function MultipleImageComponent() {
             const MODEL_URL = '/models';
             await Promise.all([
                 faceapi.nets.ssdMobilenetv1.loadFromUri(MODEL_URL),
-                // faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
-                // faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
             ]);
             const end = new Date();
             const loadingTime = (end.getTime() - start.getTime()) / 1000;
@@ -31,7 +27,7 @@ function MultipleImageComponent() {
     }, []);
 
     const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement> | FileList) => {
-        const files = 'length' in e ? e : e.target.files; // 處理不同參數型別
+        const files = 'length' in e ? e : e.target.files;
         if (!files) return;
         const newPhotos: string[] = [];
 
@@ -52,25 +48,20 @@ function MultipleImageComponent() {
 
     const handleImageLoad = async (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
         const img = e.target as HTMLImageElement;
-        const startTime = performance.now(); // 記錄開始時間
+        const startTime = performance.now();
         const imageUrl = img.src;
         const index = photos.indexOf(imageUrl);
         if (modelsLoaded && img.complete) {
-            // SsdMobilenetv1Options
-            // TinyFaceDetectorOptions
             const detections = await faceapi.detectAllFaces(img, new faceapi.SsdMobilenetv1Options())
 
-            // 計算處理時間並轉換為秒
             const endTime = performance.now();
             const processingTime = (endTime - startTime) / 1000;
-            // 更新處理時間的狀態
             setProcessingTimes(prevProcessingTimes => {
                 const newProcessingTimes = [...prevProcessingTimes];
                 newProcessingTimes[index] = processingTime;
                 return newProcessingTimes;
             });
 
-            // 檢查規則並顯示訊息
             const ruleMessages = [];
             const faceCount = detections.length;
             if (faceCount === 0) {
@@ -121,7 +112,6 @@ function MultipleImageComponent() {
         e.preventDefault();
         const files = e.dataTransfer.files;
         if (files && files.length > 0) {
-            // 將拖放的文件設置到 input 元素
             inputRef.current.files = files;
             handleImageUpload(files);
         }
@@ -164,7 +154,6 @@ function MultipleImageComponent() {
                     <div key={index} className={styles.photoCanvasContainer}>
                         <div className={styles.photoContainer}>
                             <img src={photo} alt='photo' className={styles.photo} onLoad={handleImageLoad} />
-                            {/* <canvas className={styles.overlayCanvas} ref={ref => canvasRefs.current[index] = ref!} /> */}
                             <div className={styles.message}>{messages[index]}</div>
                             <button className={styles.removeButton} onClick={() => removePhoto(index)}>X</button>
                         </div>
